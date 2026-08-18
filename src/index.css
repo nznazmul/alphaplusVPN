@@ -1,0 +1,210 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --nordic-darkest: #050914;
+    --nordic-dark: #080E1E;
+    --nordic-card: #0F172A;
+    --nordic-card-hover: #162238;
+    --nordic-border: #1E293B;
+    --nordic-cyan: #00E5FF;
+    --nordic-teal: #00F5D4;
+    --nordic-blue: #3A86FF;
+    --nordic-green: #10B981;
+  }
+
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: #050914;
+    color: #F8FAFC;
+    overflow-x: hidden;
+  }
+}
+
+/* Custom Glassmorphism & Nordic UI Styles */
+.glass-panel {
+  background: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-card-interactive {
+  background: rgba(15, 23, 42, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card-interactive:hover {
+  background: rgba(22, 34, 56, 0.85);
+  border-color: rgba(0, 229, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+.glass-card-interactive:active {
+  transform: scale(0.98);
+}
+
+.glow-cyan {
+  box-shadow: 0 0 30px rgba(0, 229, 255, 0.35);
+}
+
+.glow-green {
+  box-shadow: 0 0 30px rgba(16, 185, 129, 0.35);
+}
+
+.glow-blue {
+  box-shadow: 0 0 30px rgba(58, 134, 255, 0.35);
+}
+
+/* Radar & Power Button Glow */
+.radar-ring-1 {
+  animation: radarWave 3.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.radar-ring-2 {
+  animation: radarWave 3.5s cubic-bezier(0, 0, 0.2, 1) infinite 1.2s;
+}
+
+.radar-ring-3 {
+  animation: radarWave 3.5s cubic-bezier(0, 0, 0.2, 1) infinite 2.4s;
+}
+
+@keyframes radarWave {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spinSlow 12s linear infinite;
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 2.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Custom Nordic Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(8, 14, 30, 0.5);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.4);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 229, 255, 0.6);
+}
+
+/* Shimmer animations */
+.bg-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.08) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+/* Hide scrollbar for tabs */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Utility Shadows & Colors */
+.shadow-neon-cyan {
+  box-shadow: 0 0 25px -5px rgba(0, 229, 255, 0.5), 0 0 10px -5px rgba(0, 229, 255, 0.3);
+}
+
+.shadow-neon-green {
+  box-shadow: 0 0 25px -5px rgba(16, 185, 129, 0.5), 0 0 10px -5px rgba(16, 185, 129, 0.3);
+}
+
+.shadow-neon-blue {
+  box-shadow: 0 0 25px -5px rgba(58, 134, 255, 0.5), 0 0 10px -5px rgba(58, 134, 255, 0.3);
+}
+
+.text-nordic-cyan {
+  color: #00E5FF;
+}
+
+.text-nordic-teal {
+  color: #00F5D4;
+}
+
+.text-nordic-blue {
+  color: #3A86FF;
+}
+
+.bg-nordic-cyan {
+  background-color: #00E5FF;
+}
+
+.bg-nordic-teal {
+  background-color: #00F5D4;
+}
+
+.bg-nordic-blue {
+  background-color: #3A86FF;
+}
+
+.bg-nordic-cyan\/20 {
+  background-color: rgba(0, 229, 255, 0.2);
+}
+
+.bg-nordic-teal\/20 {
+  background-color: rgba(0, 245, 212, 0.2);
+}
+
+.bg-nordic-blue\/20 {
+  background-color: rgba(58, 134, 255, 0.2);
+}
+
+.border-nordic-cyan {
+  border-color: #00E5FF;
+}
+
+.border-nordic-teal {
+  border-color: #00F5D4;
+}
+
+.border-nordic-blue {
+  border-color: #3A86FF;
+}
